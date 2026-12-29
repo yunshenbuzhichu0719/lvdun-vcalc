@@ -2718,17 +2718,19 @@
         <div class="an-sep"></div>
         <div class="an-h">高锰酸盐指数计算（GB/T 5750.7—2023 酸性高锰酸钾滴定法）</div>
         <div class="an-grid">
+          <div class="an-cell"><div class="lbl">KMnO₄ 标准使用液浓度 c(1/5 KMnO₄)（mol/L）</div><input type="number" id="anKmnC1" step="any" value="0.0100"></div>
+          <div class="an-cell"><div class="lbl">Na₂C₂O₄ 标准使用液浓度 c(½Na₂C₂O₄)（mol/L）</div><input type="number" id="anKmnC2" step="any" value="0.0100"></div>
           <div class="an-cell"><div class="lbl">V₁ 滴定水样消耗 KMnO₄ 标准使用液量（mL）</div><input type="number" id="anKmnV1" step="any"></div>
           <div class="an-cell"><div class="lbl">V₂ 标定消耗 KMnO₄ 标准使用液量（mL）</div><input type="number" id="anKmnV2" step="any" placeholder="加草酸钠后滴定至微红色记录"></div>
           <div class="an-cell"><div class="lbl">V₃ 水样体积（mL，未稀释填 100）</div><input type="number" id="anKmnV3" step="any" placeholder="默认 100"></div>
           <div class="an-cell"><div class="lbl">V₀ 纯水滴定消耗量（mL，稀释水样时必填）</div><input type="number" id="anKmnV0" step="any"></div>
         </div>
         <div class="res-box std">
-          <div class="tag">K = 10/V₂；未稀释 ρ = [(10+V₁)×K − 10] × 0.8；稀释 ρ = {[(10+V₁)×K − 10] − [(10+V₀)×K − 10]×R} × 0.01×8×1000/V₃（式 4），R = (100−V₃)/100</div>
+          <div class="tag">K = 10×c₂/(V₂×c₁)；未稀释 ρ = [(10+V₁)×K×c₁ − 10×c₂]×8×1000/V₃；稀释 ρ = {[(10+V₁)×K×c₁ − 10×c₂] − [(10+V₀)×K×c₁ − 10×c₂]×R}×8×1000/V₃，R = (100−V₃)/100</div>
           <div class="val"><span id="anKmnRes">—</span><span class="unit">mg/L</span></div>
           <div class="raw" id="anKmnRaw"></div>
         </div>
-        <p class="sub-note" style="margin-top:6px">结果以 O₂ 计（c(½Na₂C₂O₄)=0.01000 mol/L；8 为与 1.00 mL KMnO₄ 标准使用液相当的以 mg 表示的氧的质量）。限值按 <b>GB 5749—2022</b> 表 1：高锰酸盐指数 <b>≤ 3 mg/L</b>（以 O₂ 计）。</p>
+        <p class="sub-note" style="margin-top:6px">结果以 O₂ 计（8 为与 1.00 mL KMnO₄ 标准使用液 [c(1/5 KMnO₄)=1.000 mol/L] 相当的以 mg 表示的氧的质量；c₁、c₂ 默认 0.0100 mol/L，可按实际标定值修改）。限值按 <b>GB 5749—2022</b> 表 1：高锰酸盐指数 <b>≤ 3 mg/L</b>（以 O₂ 计）。</p>
 
         <div class="toggle" id="anChemTog"><span class="arrow">▶</span><span>查看质控与注意事项</span></div>
         <div class="collapse" id="anChemDet">
@@ -6633,6 +6635,8 @@ function dlRenderShade(){
 
   // --- 理化：高锰酸盐指数（GB/T 5750.7—2023 酸性高锰酸钾滴定法） ---
   function anKmnCalc(){
+    var c1 = anNum(document.getElementById('anKmnC1').value);   // c(1/5 KMnO₄) mol/L
+    var c2 = anNum(document.getElementById('anKmnC2').value);   // c(½Na₂C₂O₄) mol/L
     var v1 = anNum(document.getElementById('anKmnV1').value);
     var v2 = anNum(document.getElementById('anKmnV2').value);
     var v3 = anNum(document.getElementById('anKmnV3').value);
@@ -6640,27 +6644,29 @@ function dlRenderShade(){
     var out = document.getElementById('anKmnRes');
     var raw = document.getElementById('anKmnRaw');
     if(v3 == null) v3 = 100;
-    if(v1 == null || v2 == null || v2 <= 0 || v3 <= 0){ out.textContent = '—'; raw.textContent = ''; return; }
+    if(c1 == null || c1 <= 0 || c2 == null || c2 <= 0){ out.textContent = '—'; raw.textContent = '请填写高锰酸钾与草酸钠标准使用液浓度'; return; }
+    if(v1 == null || v3 <= 0){ out.textContent = '—'; raw.textContent = ''; return; }
     if(v3 > 100){ out.textContent = '—'; raw.textContent = 'V₃ 水样体积不能大于 100 mL'; return; }
-    var K = 10 / v2;                          // 式(2)：高锰酸钾标准使用液校正系数
-    var a = (10 + v1) * K - 10;               // 水样部分经 K 校正后的消耗量
+    var K = (v2 != null && v2 > 0) ? (10 * c2 / (v2 * c1)) : 1;   // 式(2)：标定校正系数（c₁=c₂ 时即 10/V₂）
+    var cEff = c1 * K;                                            // 标定后 KMnO₄ 实际浓度
+    var a = (10 + v1) * cEff - 10 * c2;                           // 水样消耗氧化剂量（mmol，以 1/5 KMnO₄ 计）
     var rho, note;
     if(Math.abs(v3 - 100) < 1e-9){
-      rho = a * 0.8;                          // 式(3)：c×8×1000/100 = 0.8
-      note = 'K=' + anRound(K, 4) + '（式 3，未稀释）';
+      rho = a * 8 * 1000 / v3;                                    // 式(3)
+      note = 'K=' + anRound(K, 4) + '，标定浓度=' + anRound(cEff, 5) + ' mol/L（式 3，未稀释）';
     }else{
       if(v0 == null){ out.textContent = '—'; raw.textContent = '水样已稀释（V₃ < 100 mL），需填写纯水滴定消耗量 V₀'; return; }
-      var R = (100 - v3) / 100;               // 纯水在 100 mL 体积内所占比例
-      var b = (10 + v0) * K - 10;
-      rho = (a - b * R) * 0.01 * 8 * 1000 / v3;   // 式(4)
-      note = 'K=' + anRound(K, 4) + '，R=' + anRound(R, 3) + '（式 4，已稀释）';
+      var R = (100 - v3) / 100;                                   // 纯水在 100 mL 体积内所占比例
+      var b = (10 + v0) * cEff - 10 * c2;
+      rho = (a - b * R) * 8 * 1000 / v3;                          // 式(4)
+      note = 'K=' + anRound(K, 4) + '，标定浓度=' + anRound(cEff, 5) + ' mol/L，R=' + anRound(R, 3) + '（式 4，已稀释）';
     }
     if(rho < 0) rho = 0;
     out.textContent = anRound(rho, 2);
     var ok = rho <= 3;
     raw.innerHTML = note + '　|　GB 5749—2022 限值 ≤3 mg/L（以 O₂ 计）：<span style="color:' + (ok ? '#0b8f5c' : '#b8302a') + ';font-weight:700">' + (ok ? '达标' : '不达标') + '</span>';
   }
-  ['anKmnV1','anKmnV2','anKmnV3','anKmnV0'].forEach(function(id){ document.getElementById(id).addEventListener('input', anKmnCalc); });
+  ['anKmnC1','anKmnC2','anKmnV1','anKmnV2','anKmnV3','anKmnV0'].forEach(function(id){ document.getElementById(id).addEventListener('input', anKmnCalc); });
 
 
 </script>
