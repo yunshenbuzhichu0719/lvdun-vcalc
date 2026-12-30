@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>绿盾助手 · 检测工具箱</title>
+<title>云深工具箱 · 个人学习分享</title>
 <style>
   :root{
     --bg1:#eaf8f0; --bg2:#f4fcf8; --bg3:#e3f4ec;
@@ -747,7 +747,7 @@
     body{padding-bottom:76px;}
   }
 
-  /* ===== 主模块导航（欢迎/专业技术/报价/培训） ===== */
+  /* ===== 主模块导航（欢迎/专业工具/学习） ===== */
   .main-tab{
     flex:1 0 auto;min-width:0;padding:12px 18px;border:1px solid var(--line-strong);
     background:rgba(255,255,255,.55);color:var(--sub);border-radius:12px;
@@ -767,13 +767,9 @@
   .mod-list{margin:6px 0 0;padding:0;list-style:none;}
   .mod-list li{position:relative;padding:10px 14px 10px 30px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.5);margin-bottom:10px;font-size:14px;color:var(--txt);line-height:1.6;}
   .mod-list li::before{content:"";position:absolute;left:12px;top:18px;width:8px;height:8px;border-radius:50%;background:linear-gradient(var(--accent),var(--accent2));}
-  .baojia-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13.5px;overflow:hidden;border-radius:12px;}
-  .baojia-table th,.baojia-table td{border:1px solid var(--line);padding:10px 12px;text-align:left;line-height:1.55;}
-  .baojia-table th{background:rgba(19,184,117,.12);color:#0f3a28;font-weight:800;}
-  .baojia-table td{background:rgba(255,255,255,.6);color:var(--txt);}
   .coming{display:inline-block;margin-top:8px;padding:5px 12px;border-radius:999px;background:rgba(15,58,110,.1);color:#16559c;font-size:12.5px;font-weight:700;}
 
-  /* ===== 专业技术模块首页 ===== */
+  /* ===== 专业工具模块首页 ===== */
   .tech-home-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:10px 0 18px;}
   .tech-home-card{display:block;cursor:pointer;border-radius:16px;padding:26px 18px;background:var(--panel);border:1px solid var(--line);box-shadow:0 10px 26px rgba(16,51,37,.08), inset 0 1px 0 rgba(255,255,255,.6);text-align:center;transition:all .18s;}
   .tech-home-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(16,51,37,.13);}
@@ -806,25 +802,34 @@
 <body>
 <div class="wrap">
   <header>
-    <svg class="logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="绿盾助手">
+        <svg class="logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="云深工具箱">
       <defs>
-        <linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#16a34a"/><stop offset=".5" stop-color="#13b875"/><stop offset="1" stop-color="#0fb8a0"/>
+        <linearGradient id="cgA" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fbbf3c"/>
+          <stop offset="1" stop-color="#f29a19"/>
         </linearGradient>
       </defs>
-      <path d="M32 3 L58 12 V30 C58 47 47 57 32 61 C17 57 6 47 6 30 V12 Z" fill="url(#g)" opacity=".16" stroke="url(#g)" stroke-width="2.4"/>
-      <path d="M32 3 L58 12 V30 C58 47 47 57 32 61 C17 57 6 47 6 30 V12 Z" fill="none" stroke="url(#g)" stroke-width="2.4"/>
-      <text x="32" y="41" text-anchor="middle" font-size="28" font-weight="800" fill="url(#g)" font-family="Microsoft YaHei, sans-serif">盾</text>
+      <circle cx="32" cy="32" r="30" fill="#c9a227"/>
+      <path d="M16 27 L13 11 L27.5 17 Z" fill="#f2a01b"/>
+      <path d="M48 27 L51 11 L36.5 17 Z" fill="#f2a01b"/>
+      <path d="M17.8 22.5 L16.3 15 L22.5 18 Z" fill="#b96a00"/>
+      <path d="M46.2 22.5 L47.7 15 L41.5 18 Z" fill="#b96a00"/>
+      <circle cx="32" cy="37" r="18.5" fill="url(#cgA)"/>
+      <ellipse cx="32" cy="43" rx="10" ry="6.5" fill="#ffe9b3"/>
+      <circle cx="24.5" cy="33.5" r="2.5" fill="#4a2c08"/>
+      <circle cx="39.5" cy="33.5" r="2.5" fill="#4a2c08"/>
+      <path d="M30.3 39 L33.7 39 L32 41.2 Z" fill="#e2574c"/>
+      <path d="M26.8 47 a5.2 5 0 0 0 10.4 0 Z" fill="#a8382f"/>
+      <path d="M28.8 47 a3.2 2.5 0 0 0 6.4 0 Z" fill="#e26e64"/>
     </svg>
-    <h1>绿盾助手</h1>
-    <p>湖南绿盾卫士检测技术有限公司 · 检测人随身工具箱 · <b>专业技术</b> · <b>透明报价</b> · <b>系统培训</b></p>
+    <h1>云深工具箱</h1>
+    <p>个人学习分享 · 检测知识随手查 · <b>标准速查</b> · <b>实用换算</b> · <b>学习笔记</b></p>
   </header>
 
-  <!-- ========== 主模块导航：专业技术 / 报价 / 培训（首页隐藏） ========== -->
+  <!-- ========== 主模块导航：专业工具 / 学习（首页隐藏） ========== -->
   <div class="top-tabs" id="mainTabs" style="margin-top:6px;display:none">
-    <button class="main-tab" data-main="tech">专业技术</button>
-    <button class="main-tab" data-main="baojia">报价</button>
-    <button class="main-tab" data-main="train">培训</button>
+    <button class="main-tab" data-main="tech">专业工具</button>
+    <button class="main-tab" data-main="train">学习</button>
   </div>
 
   <!-- ========== 首页：三大模块入口 ========== -->
@@ -832,26 +837,21 @@
     <div class="home-grid">
       <div class="home-card" data-goto="tech">
         <div class="hc-ico">🔬</div>
-        <div class="hc-t">专业技术</div>
+        <div class="hc-t">专业工具</div>
         <div class="hc-d">采样方法、分析计算、安全要点</div>
-      </div>
-      <div class="home-card" data-goto="baojia">
-        <div class="hc-ico">📋</div>
-        <div class="hc-t">透明报价</div>
-        <div class="hc-d">检测项目报价与透明说明</div>
       </div>
       <div class="home-card" data-goto="train">
         <div class="hc-ico">📚</div>
-        <div class="hc-t">系统培训</div>
-        <div class="hc-d">标准解读、操作规范与课程</div>
+        <div class="hc-t">学习资料</div>
+        <div class="hc-d">标准解读、操作规范与学习笔记</div>
       </div>
     </div>
   </section>
 
-  <!-- ========== 专业技术模块首页 ========== -->
+  <!-- ========== 专业工具模块首页 ========== -->
   <section id="tech-home" class="main-pane">
     <div class="mod-hero">
-      <h2>专业技术</h2>
+      <h2>专业工具</h2>
     </div>
     <div class="tech-home-grid">
       <div class="tech-home-card" data-tech="sampling">
@@ -874,7 +874,7 @@
 
   <button type="button" class="tech-back" id="techBack" onclick="showMain('home')">← 返回首页</button>
 
-  <!-- ========== 顶部一级目录（专业技术内部）：采样速查 / 分析速查 / 安全 ========== -->
+  <!-- ========== 顶部一级目录（专业工具内部）：采样速查 / 分析速查 / 安全 ========== -->
   <div class="top-tabs" id="topTabs" style="display:none">
     <button class="top-tab active" data-top="sampling">采样速查</button>
     <button class="top-tab" data-top="analysis">分析速查</button>
@@ -2814,48 +2814,26 @@
     </div>
   </section>
 
-  <!-- ========== 报价 ========== -->
-  <section id="baojia" class="main-pane">
-    <div class="mod-hero">
-      <h2>透明报价</h2>
-      <p>常见公共卫生检测项目报价公开透明，按检测类别与项目核算。下列为报价框架示例，具体以正式报价单为准。</p>
-    </div>
-    <div class="card">
-      <h3>常见检测项目报价（示例，待补充）</h3>
-      <table class="baojia-table">
-        <thead><tr><th>检测类别</th><th>项目</th><th>报价说明</th></tr></thead>
-        <tbody>
-          <tr><td>公共场所</td><td>空气 / 空调通风 / 用品用具</td><td>按点位与指标核算</td></tr>
-          <tr><td>生活饮用水</td><td>水质常规与扩展指标</td><td>按指标项核算</td></tr>
-          <tr><td>学校</td><td>教室采光与照明 / 环境</td><td>按教室间数与指标核算</td></tr>
-          <tr><td>洁净室</td><td>洁净手术部 / 洁净厂房</td><td>按洁净级别与检测项数核算</td></tr>
-        </tbody>
-      </table>
-      <div class="mod-note">注：以上为框架示意，实际报价请联系业务人员获取正式报价单。</div>
-      <span class="coming">报价明细建设中，敬请期待</span>
-    </div>
-  </section>
-
-  <!-- ========== 培训 ========== -->
+  <!-- ========== 学习资料 ========== -->
   <section id="train" class="main-pane">
     <div class="mod-hero">
-      <h2>系统培训</h2>
-      <p>面向检测人员与管理人员的系统培训，覆盖标准解读、现场操作与安全管理。</p>
+      <h2>学习资料</h2>
+      <p>个人学习整理的标准解读、现场操作与安全管理笔记，持续补充。</p>
     </div>
     <div class="card">
-      <h3>培训方向</h3>
+      <h3>学习方向</h3>
       <ul class="mod-list">
         <li><b>公共场所卫生检测</b>：物理因素、化学因素与微生物采样的标准方法与实操。</li>
         <li><b>洁净室 / 洁净手术部检测</b>：GB 50333、GB 50591 现场检测流程与数据分析。</li>
         <li><b>实验室生物安全</b>：GB 19489、WS 233 与 BSL-2 实验室管理要点。</li>
         <li><b>报告编制与质量控制</b>：GB 37488 评价、原始记录与报告规范。</li>
       </ul>
-      <div class="mod-note">培训资料与课程持续建设中，敬请期待。</div>
-      <span class="coming">培训资料建设中，敬请期待</span>
+      <div class="mod-note">学习资料持续整理中，敬请期待。</div>
+      <span class="coming">学习资料建设中，敬请期待</span>
     </div>
   </section>
 
-  <div class="brand-foot">湖南绿盾卫士检测技术有限公司</div>
+  <div class="brand-foot">云深工具箱 · 个人学习分享</div>
 </div>
 
 
@@ -2892,7 +2870,7 @@
     btn.addEventListener('click', ()=>showTop(btn.dataset.top));
   });
 
-  // ============ 主模块切换（欢迎 / 专业技术 / 报价 / 培训） ============
+  // ============ 主模块切换（欢迎 / 专业工具 / 学习） ============
   function showMain(main){
     document.querySelectorAll('.main-tab').forEach(b=>b.classList.toggle('active', b.dataset.main===main));
     const isHome = main==='home';
@@ -6674,7 +6652,7 @@ function dlRenderShade(){
 <button id="ldBackBtn" class="ld-back-btn" type="button"><span class="ld-arw">&#8249;</span><span id="ldBackTxt">离开</span></button>
 <div id="ldMask" class="ld-mask" hidden>
   <div class="ld-box" role="dialog" aria-modal="true" aria-labelledby="ldBoxT">
-    <h4 id="ldBoxT">离开绿盾助手？</h4>
+    <h4 id="ldBoxT">离开云深工具箱？</h4>
     <p id="ldBoxMsg">页面上未保存的检测数据与计算结果将不再保留。<br>在模块之间切换时，建议使用页面内的「返回」按钮。</p>
     <div class="ld-btns">
       <button id="ldStay" class="ld-btn-stay" type="button">留在本页</button>
